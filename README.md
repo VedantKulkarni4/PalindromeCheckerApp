@@ -114,4 +114,3 @@ Used to compare the original and reversed string to determine whether it is a pa
 
 Sample Output
 The word "madam" is a Palindrome.
-Program executed successfully.
