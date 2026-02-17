@@ -1,87 +1,90 @@
 PalindromeCheckerApp
 Use Case Implemented
 
-UC2 – Print a Hardcoded Palindrome Result
+UC3 – Palindrome Check Using String Reverse
 
 Objective
 
-The objective of UC2 is to check whether a predefined (hardcoded) string is a palindrome and display the result on the console.
+The objective of UC3 is to check whether a given string is a palindrome by reversing it using a loop and comparing it with the original string.
 
-This use case focuses on:
+This use case strengthens understanding of:
 
-Understanding String manipulation
+Loop iteration
 
-Implementing loop logic
+String manipulation
 
-Using conditional statements
+String immutability
 
-Comparing strings in Java
+String comparison using equals()
 
-Flow of the Project (UC2)
+Basic palindrome logic
+
+Flow of the Project (UC3)
 
 Program execution begins.
 
 JVM invokes the main() method.
 
-A hardcoded string ("madam") is initialized.
+A string is initialized (e.g., "racecar").
 
-The string is reversed using a for loop.
+An empty string variable is created to store the reversed string.
 
-The original string is compared with the reversed string.
+A for loop iterates from the last character to the first character.
 
-If both are equal, it is a palindrome.
+Each character is appended to the reversed string.
 
-The result is printed on the console.
+The original string is compared with the reversed string using equals().
+
+If both strings are equal, it is a palindrome.
+
+The result is displayed on the console.
 
 Program exits successfully.
 
 Running Procedure
 Step 1: Compile the Program
-javac uc2.java
+javac UseCase3PalindromeCheckerApp.java
 
 Step 2: Run the Program
-java uc2
+java UseCase3PalindromeCheckerApp
 
 
-Ensure Java is installed and properly configured in your system.
+Ensure Java is installed and configured properly on your system.
 
-Source Code (UC2)
-public class uc2 {
+Source Code (UC3)
+public class UseCase3PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
-        // Hardcoded string (String Literal)
-        String word = "madam";
+        // Define the string to check
+        String originalString = "racecar";
 
-        // Reverse the string
-        String reversedWord = "";
+        // Variable to store reversed string
+        String reversedString = "";
 
-        for (int i = word.length() - 1; i >= 0; i--) {
-            reversedWord = reversedWord + word.charAt(i);
+        // Reverse the string using for loop
+        for (int i = originalString.length() - 1; i >= 0; i--) {
+            reversedString = reversedString + originalString.charAt(i);
         }
 
-        // Check if palindrome using if-else
-        if (word.equals(reversedWord)) {
-            System.out.println("The word \"" + word + "\" is a Palindrome.");
+        // Compare original and reversed string using equals()
+        if (originalString.equals(reversedString)) {
+            System.out.println("The string \"" + originalString + "\" is a Palindrome.");
         } else {
-            System.out.println("The word \"" + word + "\" is NOT a Palindrome.");
+            System.out.println("The string \"" + originalString + "\" is NOT a Palindrome.");
         }
 
         System.out.println("Program executed successfully.");
     }
 }
 
-Topics Covered in UC2
+Topics Covered in UC3
 
-Class in Java
-
-Main Method (public static void main(String[] args))
+Class and Main Method
 
 Static Keyword
 
-String and String Literal
-
-String Methods:
+String and String Methods
 
 length()
 
@@ -91,27 +94,35 @@ equals()
 
 For Loop
 
-Conditional Statement (if-else)
+String Concatenation (+)
 
-Console Output (System.out.println())
+String Immutability
+
+Conditional Statements (if-else)
+
+Console Output
 
 Data Structure Used
 
 String – Used to store and manipulate textual data.
 
 Key Concepts Explained
-String Literal
-
-A sequence of characters enclosed in double quotes, stored in the String constant pool.
-
 For Loop
 
 Used to iterate through the string in reverse order.
 
-Conditional Statement
+String Immutability
 
-Used to compare the original and reversed string to determine whether it is a palindrome.
+Strings in Java are immutable. Each time a string is modified, a new String object is created.
+
+String Concatenation
+
+The + operator is used to build the reversed string character by character.
+
+equals() Method
+
+Used to compare the actual content of two strings instead of memory references.
 
 Sample Output
-The word "madam" is a Palindrome.
+The string "racecar" is a Palindrome.
 Program executed successfully.
