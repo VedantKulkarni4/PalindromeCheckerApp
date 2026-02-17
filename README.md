@@ -1,37 +1,37 @@
 PalindromeCheckerApp
 Use Case Implemented
 
-UC4 – Character Array Based Palindrome Check
+UC5 – Stack-Based Palindrome Checker
 
 Objective
 
-The objective of UC4 is to check whether a string is a palindrome using a character array and the two-pointer technique.
+The objective of UC5 is to check whether a string is a palindrome using a stack data structure.
 
 This use case focuses on:
 
-Understanding how to convert a string to a character array (char[])
+Understanding stack operations (push and pop)
 
-Implementing efficient comparison using start and end pointers
+Implementing palindrome logic using Last In First Out (LIFO) principle
 
-Reducing unnecessary operations compared to string reversal
+Efficiently reversing characters without manually creating a new string
 
-Practicing array indexing and loop control
+Practicing use of built-in Java collection classes
 
-Flow of the Project (UC4)
+Flow of the Project (UC5)
 
 Program execution begins.
 
 JVM invokes the main() method.
 
-A string is initialized (e.g., "level").
+A string is initialized (e.g., "madam").
 
-The string is converted into a character array using toCharArray().
+Each character of the string is pushed into a stack.
 
-Two pointers are initialized: one at the start, one at the end of the array.
+Characters are popped from the stack to build a reversed string.
 
-Characters at both pointers are compared in a loop.
+Original string is compared with the reversed string using equals().
 
-If all corresponding characters match, the string is a palindrome.
+If both strings are equal, it is a palindrome.
 
 Result is printed on the console.
 
@@ -39,42 +39,40 @@ Program exits successfully.
 
 Running Procedure
 Step 1: Compile the Program
-javac UseCase4PalindromeCheckerApp.java
+javac UseCase5PalindromeCheckerApp.java
 
 Step 2: Run the Program
-java UseCase4PalindromeCheckerApp
+java UseCase5PalindromeCheckerApp
 
 
-Ensure Java is installed and properly configured on your system.
+Ensure Java is installed and configured correctly on your system.
 
-Source Code (UC4)
-public class UseCase4PalindromeCheckerApp {
+Source Code (UC5)
+import java.util.Stack;
+
+public class UseCase5PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
         // Define the string to check
-        String input = "level";
+        String input = "madam";
 
-        // Convert string to character array
-        char[] charArray = input.toCharArray();
+        // Create a stack to store characters
+        Stack<Character> stack = new Stack<>();
 
-        // Two-pointer approach
-        int start = 0;
-        int end = charArray.length - 1;
-
-        boolean isPalindrome = true;
-
-        while (start < end) {
-            if (charArray[start] != charArray[end]) {
-                isPalindrome = false;
-                break;
-            }
-            start++;
-            end--;
+        // Push all characters of the string into the stack
+        for (int i = 0; i < input.length(); i++) {
+            stack.push(input.charAt(i));
         }
 
-        // Display result
-        if (isPalindrome) {
+        // Pop characters from the stack and build reversed string
+        String reversed = "";
+        while (!stack.isEmpty()) {
+            reversed += stack.pop();
+        }
+
+        // Compare original and reversed strings
+        if (input.equals(reversed)) {
             System.out.println("The string \"" + input + "\" is a Palindrome.");
         } else {
             System.out.println("The string \"" + input + "\" is NOT a Palindrome.");
@@ -84,43 +82,45 @@ public class UseCase4PalindromeCheckerApp {
     }
 }
 
-Topics Covered in UC4
+Topics Covered in UC5
 
 Class and Main Method
 
 Static Keyword
 
-String to Character Array conversion (toCharArray())
+Stack Data Structure (Stack<Character>)
 
-Array Indexing
+Push and Pop Operations
 
-Two-Pointer Technique
+Looping through characters
 
-While Loop
+String Concatenation (+)
 
 Conditional Statements (if-else)
-
-Boolean flag usage
 
 Console Output (System.out.println())
 
 Data Structure Used
 
-char[] – Stores individual characters for index-based manipulation.
+Stack<Character> – Stores individual characters in LIFO order for reversal.
 
 Key Concepts Explained
-Character Array
+Stack
 
-Converts a string into a primitive array of characters, allowing direct index access.
+A linear data structure that follows Last In First Out (LIFO) principle. Ideal for reversing sequences.
 
-Two-Pointer Technique
+Push Operation
 
-Uses two pointers (start and end) to compare characters from both ends efficiently.
+Inserts elements (characters) into the stack.
 
-Time Complexity Awareness
+Pop Operation
 
-Only half of the array is checked (O(n/2)), reducing computation and avoiding extra memory.
+Removes elements from the stack in reverse order.
+
+Reversal Logic
+
+The stack naturally reverses the order of characters, making palindrome checking efficient.
 
 Sample Output
-The string "level" is a Palindrome.
-Program executed successfully.
+The string "madam" is a Palindrome.
+Program executed successfully.``
