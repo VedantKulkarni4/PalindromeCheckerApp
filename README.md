@@ -1,128 +1,126 @@
 PalindromeCheckerApp
 Use Case Implemented
 
-UC3 – Palindrome Check Using String Reverse
+UC4 – Character Array Based Palindrome Check
 
 Objective
 
-The objective of UC3 is to check whether a given string is a palindrome by reversing it using a loop and comparing it with the original string.
+The objective of UC4 is to check whether a string is a palindrome using a character array and the two-pointer technique.
 
-This use case strengthens understanding of:
+This use case focuses on:
 
-Loop iteration
+Understanding how to convert a string to a character array (char[])
 
-String manipulation
+Implementing efficient comparison using start and end pointers
 
-String immutability
+Reducing unnecessary operations compared to string reversal
 
-String comparison using equals()
+Practicing array indexing and loop control
 
-Basic palindrome logic
-
-Flow of the Project (UC3)
+Flow of the Project (UC4)
 
 Program execution begins.
 
 JVM invokes the main() method.
 
-A string is initialized (e.g., "racecar").
+A string is initialized (e.g., "level").
 
-An empty string variable is created to store the reversed string.
+The string is converted into a character array using toCharArray().
 
-A for loop iterates from the last character to the first character.
+Two pointers are initialized: one at the start, one at the end of the array.
 
-Each character is appended to the reversed string.
+Characters at both pointers are compared in a loop.
 
-The original string is compared with the reversed string using equals().
+If all corresponding characters match, the string is a palindrome.
 
-If both strings are equal, it is a palindrome.
-
-The result is displayed on the console.
+Result is printed on the console.
 
 Program exits successfully.
 
 Running Procedure
 Step 1: Compile the Program
-javac UseCase3PalindromeCheckerApp.java
+javac UseCase4PalindromeCheckerApp.java
 
 Step 2: Run the Program
-java UseCase3PalindromeCheckerApp
+java UseCase4PalindromeCheckerApp
 
 
-Ensure Java is installed and configured properly on your system.
+Ensure Java is installed and properly configured on your system.
 
-Source Code (UC3)
-public class UseCase3PalindromeCheckerApp {
+Source Code (UC4)
+public class UseCase4PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
         // Define the string to check
-        String originalString = "racecar";
+        String input = "level";
 
-        // Variable to store reversed string
-        String reversedString = "";
+        // Convert string to character array
+        char[] charArray = input.toCharArray();
 
-        // Reverse the string using for loop
-        for (int i = originalString.length() - 1; i >= 0; i--) {
-            reversedString = reversedString + originalString.charAt(i);
+        // Two-pointer approach
+        int start = 0;
+        int end = charArray.length - 1;
+
+        boolean isPalindrome = true;
+
+        while (start < end) {
+            if (charArray[start] != charArray[end]) {
+                isPalindrome = false;
+                break;
+            }
+            start++;
+            end--;
         }
 
-        // Compare original and reversed string using equals()
-        if (originalString.equals(reversedString)) {
-            System.out.println("The string \"" + originalString + "\" is a Palindrome.");
+        // Display result
+        if (isPalindrome) {
+            System.out.println("The string \"" + input + "\" is a Palindrome.");
         } else {
-            System.out.println("The string \"" + originalString + "\" is NOT a Palindrome.");
+            System.out.println("The string \"" + input + "\" is NOT a Palindrome.");
         }
 
         System.out.println("Program executed successfully.");
     }
 }
 
-Topics Covered in UC3
+Topics Covered in UC4
 
 Class and Main Method
 
 Static Keyword
 
-String and String Methods
+String to Character Array conversion (toCharArray())
 
-length()
+Array Indexing
 
-charAt()
+Two-Pointer Technique
 
-equals()
-
-For Loop
-
-String Concatenation (+)
-
-String Immutability
+While Loop
 
 Conditional Statements (if-else)
 
-Console Output
+Boolean flag usage
+
+Console Output (System.out.println())
 
 Data Structure Used
 
-String – Used to store and manipulate textual data.
+char[] – Stores individual characters for index-based manipulation.
 
 Key Concepts Explained
-For Loop
+Character Array
 
-Used to iterate through the string in reverse order.
+Converts a string into a primitive array of characters, allowing direct index access.
 
-String Immutability
+Two-Pointer Technique
 
-Strings in Java are immutable. Each time a string is modified, a new String object is created.
+Uses two pointers (start and end) to compare characters from both ends efficiently.
 
-String Concatenation
+Time Complexity Awareness
 
-The + operator is used to build the reversed string character by character.
-
-equals() Method
-
-Used to compare the actual content of two strings instead of memory references.
+Only half of the array is checked (O(n/2)), reducing computation and avoiding extra memory.
 
 Sample Output
-The string "racecar" is a Palindrome.
+The string "level" is a Palindrome.
 Program executed successfully.
