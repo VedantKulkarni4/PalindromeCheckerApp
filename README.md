@@ -1,74 +1,77 @@
 PalindromeCheckerApp
 Use Case Implemented
 
-UC1 – Application Entry & Welcome Message
+UC2 – Print a Hardcoded Palindrome Result
 
 Objective
 
-The objective of PalindromeCheckerApp (UC1) is to design and implement the initial structure of a console-based Java application.
+The objective of UC2 is to check whether a predefined (hardcoded) string is a palindrome and display the result on the console.
 
 This use case focuses on:
 
-Understanding how a Java program starts
+Understanding String manipulation
 
-Displaying application details
+Implementing loop logic
 
-Learning the role of the main() method
+Using conditional statements
 
-Practicing basic console output
+Comparing strings in Java
 
-This is the foundation step before implementing palindrome checking logic.
-
-Flow of the Project (UC1)
+Flow of the Project (UC2)
 
 Program execution begins.
 
-JVM loads the uc1 class.
-
 JVM invokes the main() method.
 
-Application name is displayed.
+A hardcoded string ("madam") is initialized.
 
-Application version is displayed.
+The string is reversed using a for loop.
 
-Welcome message is printed.
+The original string is compared with the reversed string.
 
-Program exits.
+If both are equal, it is a palindrome.
+
+The result is printed on the console.
+
+Program exits successfully.
 
 Running Procedure
 Step 1: Compile the Program
-javac uc1.java
+javac uc2.java
 
 Step 2: Run the Program
-java uc1
+java uc2
 
 
-Ensure Java is installed and configured in your system PATH.
+Ensure Java is installed and properly configured in your system.
 
-Source Code (UC1)
-public class uc1 {
+Source Code (UC2)
+public class uc2 {
 
-    // Application Constants
-    private static final String APP_NAME = "Palindrome Checker App";
-    private static final String VERSION = "Version 1.0.0";
-
-    // Main Method - Entry Point of the Application
     public static void main(String[] args) {
 
-        // Welcome Message
-        System.out.println("====================================");
-        System.out.println("Welcome to " + APP_NAME);
-        System.out.println(VERSION);
-        System.out.println("====================================");
+        // Hardcoded string (String Literal)
+        String word = "madam";
 
-        System.out.println("This application checks whether a given string is a palindrome.");
-        System.out.println("Program started successfully.");
+        // Reverse the string
+        String reversedWord = "";
 
-        // Future palindrome logic will continue from here
+        for (int i = word.length() - 1; i >= 0; i--) {
+            reversedWord = reversedWord + word.charAt(i);
+        }
+
+        // Check if palindrome using if-else
+        if (word.equals(reversedWord)) {
+            System.out.println("The word \"" + word + "\" is a Palindrome.");
+        } else {
+            System.out.println("The word \"" + word + "\" is NOT a Palindrome.");
+        }
+
+        System.out.println("Program executed successfully.");
     }
 }
 
-Topics Covered in UC1
+Topics Covered in UC2
 
 Class in Java
 
@@ -76,39 +79,39 @@ Main Method (public static void main(String[] args))
 
 Static Keyword
 
-String Constants
+String and String Literal
+
+String Methods:
+
+length()
+
+charAt()
+
+equals()
+
+For Loop
+
+Conditional Statement (if-else)
 
 Console Output (System.out.println())
 
-Basic Application Flow Control
+Data Structure Used
+
+String – Used to store and manipulate textual data.
 
 Key Concepts Explained
-Class
+String Literal
 
-Acts as a container that holds the application logic.
+A sequence of characters enclosed in double quotes, stored in the String constant pool.
 
-Main Method
+For Loop
 
-The entry point of any Java application.
+Used to iterate through the string in reverse order.
 
-Static Keyword
+Conditional Statement
 
-Allows the JVM to invoke the main() method without creating an object.
+Used to compare the original and reversed string to determine whether it is a palindrome.
 
-String Constants
-
-Used to store application name and version.
-
-Console Output
-
-Displays information to the user via the console.
-
-Future Use Cases
-
-UC2 – Hardcoded Palindrome Check
-
-UC3 – User Input Palindrome Check
-
-UC4 – Case-Insensitive Check
-
-UC5 – Ignore Spaces and Special Characters
+Sample Output
+The word "madam" is a Palindrome.
+Program executed successfully.
