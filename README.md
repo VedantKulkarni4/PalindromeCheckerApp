@@ -1,13 +1,13 @@
-# Palindrome Checker App – Use Case 8
-## Linked List Based Palindrome Checker (Java)
+# Palindrome Checker App – Use Case 9
+## Recursive Palindrome Checker (Java)
 
 ---
 
 ## Objective
 
-The objective of the PalindromeChecker App (UC8) is to design and implement a console-based Java application that checks whether a given string is a palindrome using a Singly Linked List.
+The objective of the PalindromeChecker App (UC9) is to design and implement a console-based Java application that checks whether a given string is a palindrome using recursion.
 
-This use case focuses on strengthening core programming fundamentals and understanding linked list operations such as traversal, middle detection, and in-place reversal.
+This use case focuses on understanding how recursion works internally using the Call Stack and how a problem can be broken into smaller subproblems using recursive calls.
 
 ---
 
@@ -16,16 +16,16 @@ This use case focuses on strengthening core programming fundamentals and underst
 ### Step 1: Save the File
 Save the program as:
 
-UseCase8PalindromeCheckerApp.java
+UseCase9PalindromeCheckerApp.java
 
 ### Step 2: Compile the Program
 Open terminal or command prompt and run:
 
-javac UseCase8PalindromeCheckerApp.java
+javac UseCase9PalindromeCheckerApp.java
 
 ### Step 3: Run the Program
 
-java UseCase8PalindromeCheckerApp
+java UseCase9PalindromeCheckerApp
 
 ### Step 4: Provide Input
 Enter a string when prompted and view the result.
@@ -34,13 +34,12 @@ Enter a string when prompted and view the result.
 
 ## Topics Covered
 
-- Singly Linked List
-- Node Creation and Linking
-- Node Traversal
-- Fast and Slow Pointer Technique
-- In-Place Reversal of Linked List
+- Recursion
+- Base Condition
+- Recursive Calls
+- Call Stack
 - String Manipulation
-- Logical Comparison
+- Character Comparison
 - Time and Space Complexity
 
 ---
@@ -49,31 +48,30 @@ Enter a string when prompted and view the result.
 
 1. Accept input string from the user.
 2. Remove spaces and convert the string to lowercase.
-3. Convert the string into a Singly Linked List.
-4. Use fast and slow pointers to find the middle of the list.
-5. Reverse the second half of the linked list.
-6. Compare the first half and the reversed second half.
-7. If all characters match, declare it as a Palindrome.
-8. Otherwise, declare it as Not a Palindrome.
+3. Call the recursive method with start index as 0 and end index as length - 1.
+4. Compare characters at start and end positions.
+5. If characters match, recursively call the function for the next inner substring.
+6. If characters do not match, return false immediately.
+7. When start index becomes greater than or equal to end index, return true (base condition).
+8. Display whether the string is a Palindrome or Not a Palindrome.
 
 ---
 
 ## Working of Use Case
 
-The program first converts the given string into a Singly Linked List where each character becomes a node.
+The program uses a recursive method that compares characters from the beginning and end of the string.
 
-Using the fast and slow pointer technique:
-- The slow pointer moves one step at a time.
-- The fast pointer moves two steps at a time.
-- When the fast pointer reaches the end, the slow pointer will be at the middle.
+If the characters at the start and end positions are equal, the function calls itself with updated indices:
 
-The second half of the list is reversed in-place without using extra memory.
+- start + 1
+- end - 1
 
-Then both halves are compared node by node:
-- If all corresponding nodes match, the string is a palindrome.
-- If any mismatch is found, the string is not a palindrome.
+This continues until:
 
-This approach ensures efficient data handling and optimal memory usage.
+- A mismatch is found (returns false), or
+- The start index becomes greater than or equal to the end index (base condition), which means all characters matched.
+
+The Call Stack stores each recursive function call until the base condition is reached. After that, the stack unwinds and returns the final result.
 
 ---
 
@@ -81,11 +79,11 @@ This approach ensures efficient data handling and optimal memory usage.
 
 After completing this use case, you will be able to:
 
-- Understand the structure and working of a Singly Linked List.
-- Apply the Fast and Slow Pointer Technique effectively.
-- Perform in-place reversal of a linked list.
-- Compare linked list halves efficiently.
-- Analyze time and space complexity of linked list algorithms.
-- Strengthen problem-solving skills using data structures in Java.
+- Understand how recursion works in Java.
+- Identify and implement proper base conditions.
+- Trace recursive calls using the Call Stack.
+- Break complex problems into smaller subproblems.
+- Analyze time and space complexity of recursive algorithms.
+- Strengthen logical thinking and problem-solving skills.
 
 ---
