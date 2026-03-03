@@ -1,13 +1,13 @@
-# Palindrome Checker App – Use Case 12
-## Strategy Pattern for Palindrome Algorithms (Advanced)
+# Palindrome Checker App – Use Case 13
+## Performance Comparison of Palindrome Algorithms (Java)
 
 ---
 
 ## Objective
 
-The objective of the PalindromeChecker App (UC12) is to design and implement a console-based Java application that dynamically selects different palindrome checking algorithms using the Strategy Design Pattern.
+The objective of the PalindromeChecker App (UC13) is to compare the performance of different palindrome checking algorithms by measuring their execution time.
 
-This use case focuses on applying Object-Oriented Programming principles such as interfaces, polymorphism, and dynamic behavior selection at runtime.
+This use case focuses on analyzing algorithm efficiency using System.nanoTime() and understanding the practical differences between multiple approaches.
 
 ---
 
@@ -16,67 +16,66 @@ This use case focuses on applying Object-Oriented Programming principles such as
 ### Step 1: Save the File
 Save the program as:
 
-UseCase12PalindromeCheckerApp.java
+UseCase13PalindromeCheckerApp.java
 
 ### Step 2: Compile the Program
 Open terminal or command prompt and run:
 
-javac UseCase12PalindromeCheckerApp.java
+javac UseCase13PalindromeCheckerApp.java
 
 ### Step 3: Run the Program
 
-java UseCase12PalindromeCheckerApp
+java UseCase13PalindromeCheckerApp
 
-### Step 4: Choose Strategy and Provide Input
-1. Select the palindrome checking strategy:
-   - 1 for Stack Strategy
-   - 2 for Deque Strategy
-2. Enter the string to check.
-3. View the result displayed on the console.
+### Step 4: Provide Input
+Enter a string when prompted.  
+The program will execute multiple palindrome algorithms and display their execution times.
 
 ---
 
 ## Topics Covered
 
-- Interface
-- Polymorphism
-- Strategy Design Pattern
-- Runtime Method Binding
-- Encapsulation
+- Algorithm Comparison
+- Performance Measurement
+- System.nanoTime()
+- Iterative Approach
 - Stack Data Structure
-- Deque Data Structure
-- String Preprocessing
+- Recursion
+- Time Complexity Analysis
 
 ---
 
 ## Flow of Program
 
-1. Define a PalindromeStrategy interface with a check() method.
-2. Implement StackStrategy class using Stack data structure.
-3. Implement DequeStrategy class using Deque data structure.
-4. Create a PalindromeContext class to hold and execute the selected strategy.
-5. Accept user choice for selecting the strategy.
-6. Inject the chosen strategy into the context at runtime.
-7. Execute the selected algorithm to check if the string is a palindrome.
-8. Display the result.
+1. Accept input string from the user.
+2. Normalize the string (remove special characters and convert to lowercase).
+3. Execute the Iterative (Two-Pointer) approach.
+4. Capture start and end time using System.nanoTime().
+5. Execute the Stack-based approach and measure time.
+6. Execute the Recursive approach and measure time.
+7. Display results and execution times in nanoseconds.
 
 ---
 
 ## Working of Use Case
 
-The program follows the Strategy Design Pattern.
+The program compares three different palindrome algorithms:
 
-A common interface named PalindromeStrategy defines the method check().  
-Multiple classes implement this interface:
+1. Iterative Approach  
+   Uses two pointers (start and end) to compare characters directly.
 
-- StackStrategy uses a Stack to reverse and compare characters.
-- DequeStrategy uses a Deque to compare front and rear characters directly.
+2. Stack Approach  
+   Pushes characters onto a stack and compares them in reverse order.
 
-The PalindromeContext class allows dynamic injection of the desired strategy at runtime.
+3. Recursive Approach  
+   Recursively compares characters from the beginning and end of the string using the call stack.
 
-Based on user input, the program selects the appropriate strategy and executes the palindrome check without modifying the core logic.
+For each algorithm:
+- The start time is captured before execution.
+- The end time is captured after execution.
+- The difference gives the execution time in nanoseconds.
 
-This ensures flexibility, scalability, and clean separation of responsibilities.
+The results are printed to help analyze which approach performs faster.
 
 ---
 
@@ -84,11 +83,10 @@ This ensures flexibility, scalability, and clean separation of responsibilities.
 
 After completing this use case, you will be able to:
 
-- Understand and implement the Strategy Design Pattern.
-- Apply interfaces and polymorphism in Java.
-- Dynamically select algorithms at runtime.
-- Design flexible and scalable software systems.
-- Separate algorithm implementation from execution logic.
-- Strengthen advanced Object-Oriented Programming concepts.
+- Measure algorithm performance using System.nanoTime().
+- Compare multiple approaches to solve the same problem.
+- Understand practical differences between iterative, stack-based, and recursive solutions.
+- Analyze execution time in nanoseconds.
+- Strengthen understanding of time complexity and algorithm efficiency.
 
 ---
