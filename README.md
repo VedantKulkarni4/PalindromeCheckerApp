@@ -1,13 +1,13 @@
-# Palindrome Checker App – Use Case 10
-## Case-Insensitive & Space-Ignored Palindrome Checker (Java)
+# Palindrome Checker App – Use Case 12
+## Strategy Pattern for Palindrome Algorithms (Advanced)
 
 ---
 
 ## Objective
 
-The objective of the PalindromeChecker App (UC10) is to design and implement a console-based Java application that checks whether a given string is a palindrome while ignoring spaces, special characters, and letter case differences.
+The objective of the PalindromeChecker App (UC12) is to design and implement a console-based Java application that dynamically selects different palindrome checking algorithms using the Strategy Design Pattern.
 
-This use case focuses on string preprocessing and normalization before applying palindrome logic.
+This use case focuses on applying Object-Oriented Programming principles such as interfaces, polymorphism, and dynamic behavior selection at runtime.
 
 ---
 
@@ -16,67 +16,67 @@ This use case focuses on string preprocessing and normalization before applying 
 ### Step 1: Save the File
 Save the program as:
 
-UseCase10PalindromeCheckerApp.java
+UseCase12PalindromeCheckerApp.java
 
 ### Step 2: Compile the Program
 Open terminal or command prompt and run:
 
-javac UseCase10PalindromeCheckerApp.java
+javac UseCase12PalindromeCheckerApp.java
 
 ### Step 3: Run the Program
 
-java UseCase10PalindromeCheckerApp
+java UseCase12PalindromeCheckerApp
 
-### Step 4: Provide Input
-Enter a string when prompted and view the result.
+### Step 4: Choose Strategy and Provide Input
+1. Select the palindrome checking strategy:
+   - 1 for Stack Strategy
+   - 2 for Deque Strategy
+2. Enter the string to check.
+3. View the result displayed on the console.
 
 ---
 
 ## Topics Covered
 
+- Interface
+- Polymorphism
+- Strategy Design Pattern
+- Runtime Method Binding
+- Encapsulation
+- Stack Data Structure
+- Deque Data Structure
 - String Preprocessing
-- Regular Expressions
-- Case Normalization
-- Two-Pointer Technique
-- Character Comparison
-- Time and Space Complexity
 
 ---
 
 ## Flow of Program
 
-1. Accept input string from the user.
-2. Normalize the string by:
-    - Removing spaces and special characters using regular expressions.
-    - Converting all characters to lowercase.
-3. Initialize two pointers:
-    - One at the beginning of the string.
-    - One at the end of the string.
-4. Compare characters at both positions.
-5. If characters match, move both pointers inward.
-6. If any mismatch occurs, declare it as Not a Palindrome.
-7. If all characters match until pointers cross, declare it as a Palindrome.
+1. Define a PalindromeStrategy interface with a check() method.
+2. Implement StackStrategy class using Stack data structure.
+3. Implement DequeStrategy class using Deque data structure.
+4. Create a PalindromeContext class to hold and execute the selected strategy.
+5. Accept user choice for selecting the strategy.
+6. Inject the chosen strategy into the context at runtime.
+7. Execute the selected algorithm to check if the string is a palindrome.
+8. Display the result.
 
 ---
 
 ## Working of Use Case
 
-The program first preprocesses the input string to remove all non-alphanumeric characters and convert it to lowercase.
+The program follows the Strategy Design Pattern.
 
-For example:
+A common interface named PalindromeStrategy defines the method check().  
+Multiple classes implement this interface:
 
-Input:  
-A man a plan a canal Panama
+- StackStrategy uses a Stack to reverse and compare characters.
+- DequeStrategy uses a Deque to compare front and rear characters directly.
 
-After normalization:  
-amanaplanacanalpanama
+The PalindromeContext class allows dynamic injection of the desired strategy at runtime.
 
-Then, the program uses the two-pointer technique to compare characters from both ends of the string.
+Based on user input, the program selects the appropriate strategy and executes the palindrome check without modifying the core logic.
 
-If all corresponding characters match, the string is identified as a palindrome.  
-If any mismatch is found, the program stops and returns false.
-
-This approach ensures accurate palindrome validation regardless of spaces, punctuation, or letter case.
+This ensures flexibility, scalability, and clean separation of responsibilities.
 
 ---
 
@@ -84,11 +84,11 @@ This approach ensures accurate palindrome validation regardless of spaces, punct
 
 After completing this use case, you will be able to:
 
-- Perform string preprocessing using regular expressions.
-- Apply case normalization effectively.
-- Implement the two-pointer technique.
-- Handle real-world input variations in string problems.
-- Analyze time and space complexity of string algorithms.
-- Strengthen logical thinking and problem-solving skills in Java.
+- Understand and implement the Strategy Design Pattern.
+- Apply interfaces and polymorphism in Java.
+- Dynamically select algorithms at runtime.
+- Design flexible and scalable software systems.
+- Separate algorithm implementation from execution logic.
+- Strengthen advanced Object-Oriented Programming concepts.
 
 ---
