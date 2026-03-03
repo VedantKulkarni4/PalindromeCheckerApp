@@ -1,13 +1,13 @@
-# Palindrome Checker App – Use Case 9
-## Recursive Palindrome Checker (Java)
+# Palindrome Checker App – Use Case 10
+## Case-Insensitive & Space-Ignored Palindrome Checker (Java)
 
 ---
 
 ## Objective
 
-The objective of the PalindromeChecker App (UC9) is to design and implement a console-based Java application that checks whether a given string is a palindrome using recursion.
+The objective of the PalindromeChecker App (UC10) is to design and implement a console-based Java application that checks whether a given string is a palindrome while ignoring spaces, special characters, and letter case differences.
 
-This use case focuses on understanding how recursion works internally using the Call Stack and how a problem can be broken into smaller subproblems using recursive calls.
+This use case focuses on string preprocessing and normalization before applying palindrome logic.
 
 ---
 
@@ -16,16 +16,16 @@ This use case focuses on understanding how recursion works internally using the 
 ### Step 1: Save the File
 Save the program as:
 
-UseCase9PalindromeCheckerApp.java
+UseCase10PalindromeCheckerApp.java
 
 ### Step 2: Compile the Program
 Open terminal or command prompt and run:
 
-javac UseCase9PalindromeCheckerApp.java
+javac UseCase10PalindromeCheckerApp.java
 
 ### Step 3: Run the Program
 
-java UseCase9PalindromeCheckerApp
+java UseCase10PalindromeCheckerApp
 
 ### Step 4: Provide Input
 Enter a string when prompted and view the result.
@@ -34,11 +34,10 @@ Enter a string when prompted and view the result.
 
 ## Topics Covered
 
-- Recursion
-- Base Condition
-- Recursive Calls
-- Call Stack
-- String Manipulation
+- String Preprocessing
+- Regular Expressions
+- Case Normalization
+- Two-Pointer Technique
 - Character Comparison
 - Time and Space Complexity
 
@@ -47,31 +46,37 @@ Enter a string when prompted and view the result.
 ## Flow of Program
 
 1. Accept input string from the user.
-2. Remove spaces and convert the string to lowercase.
-3. Call the recursive method with start index as 0 and end index as length - 1.
-4. Compare characters at start and end positions.
-5. If characters match, recursively call the function for the next inner substring.
-6. If characters do not match, return false immediately.
-7. When start index becomes greater than or equal to end index, return true (base condition).
-8. Display whether the string is a Palindrome or Not a Palindrome.
+2. Normalize the string by:
+    - Removing spaces and special characters using regular expressions.
+    - Converting all characters to lowercase.
+3. Initialize two pointers:
+    - One at the beginning of the string.
+    - One at the end of the string.
+4. Compare characters at both positions.
+5. If characters match, move both pointers inward.
+6. If any mismatch occurs, declare it as Not a Palindrome.
+7. If all characters match until pointers cross, declare it as a Palindrome.
 
 ---
 
 ## Working of Use Case
 
-The program uses a recursive method that compares characters from the beginning and end of the string.
+The program first preprocesses the input string to remove all non-alphanumeric characters and convert it to lowercase.
 
-If the characters at the start and end positions are equal, the function calls itself with updated indices:
+For example:
 
-- start + 1
-- end - 1
+Input:  
+A man a plan a canal Panama
 
-This continues until:
+After normalization:  
+amanaplanacanalpanama
 
-- A mismatch is found (returns false), or
-- The start index becomes greater than or equal to the end index (base condition), which means all characters matched.
+Then, the program uses the two-pointer technique to compare characters from both ends of the string.
 
-The Call Stack stores each recursive function call until the base condition is reached. After that, the stack unwinds and returns the final result.
+If all corresponding characters match, the string is identified as a palindrome.  
+If any mismatch is found, the program stops and returns false.
+
+This approach ensures accurate palindrome validation regardless of spaces, punctuation, or letter case.
 
 ---
 
@@ -79,11 +84,11 @@ The Call Stack stores each recursive function call until the base condition is r
 
 After completing this use case, you will be able to:
 
-- Understand how recursion works in Java.
-- Identify and implement proper base conditions.
-- Trace recursive calls using the Call Stack.
-- Break complex problems into smaller subproblems.
-- Analyze time and space complexity of recursive algorithms.
-- Strengthen logical thinking and problem-solving skills.
+- Perform string preprocessing using regular expressions.
+- Apply case normalization effectively.
+- Implement the two-pointer technique.
+- Handle real-world input variations in string problems.
+- Analyze time and space complexity of string algorithms.
+- Strengthen logical thinking and problem-solving skills in Java.
 
 ---
